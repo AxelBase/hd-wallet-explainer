@@ -58,7 +58,7 @@
     <p>We may discontinue or restrict access to the Tool at any time without notice or liability.</p>
 
     <h2>10. Governing Law</h2>
-    <p>These Terms are governed by the laws of South Africa. Any disputes shall be resolved in the courts of Gauteng.</p>
+    <p>These Terms are governed by the laws of Norway. Any disputes shall be resolved in the courts of Gauteng.</p>
 
     <h2>11. Contact</h2>
     <p>Questions about these Terms should be directed via the GitHub repository linked in the footer.</p>
