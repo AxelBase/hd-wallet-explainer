@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+    <link rel="icon" href="./AxelLab-Logo.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>HD Wallet Explainer</title>
+		
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+		
+		
+		<link href="./_app/immutable/assets/0.CCDk0hy7.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/3.CUaJPqFi.css" rel="stylesheet">
+		<link rel="modulepreload" href="./_app/immutable/entry/start.DXQrc4Nz.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/DhA66L0j.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/mv1XvoPU.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/CnfrB9VC.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/DPOSLjeY.js">
+		<link rel="modulepreload" href="./_app/immutable/entry/app.CBIL5b24.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/CLdzA3Sc.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/BZgEHS3V.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/B-HSAjfn.js">
+		<link rel="modulepreload" href="./_app/immutable/nodes/0.pu8sn3-X.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/C0hCjZjC.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/ECIsHTRa.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/C3p8-3oD.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/DISte8lS.js">
+		<link rel="modulepreload" href="./_app/immutable/nodes/3.C5QZKmfd.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/Cn2I799y.js">
+		<link rel="modulepreload" href="./_app/immutable/chunks/D5B8U0nb.js"><!--u4k2t--><meta name="description" content="Articles explaining derivation paths, BIP-44 structure, hardening rules, address types, and how to read HD wallet paths correctly."/><!----><title>Blog | HD Wallet Derivation Path Explainer</title>
+	</head>
+	<body data-bs-theme="light">
+		<div style="display: contents"><!--[--><!--[--><!----><header class="fixed-top py-3 svelte-12qhfyh" style="z-index: 1050;"><nav class="container mx-auto glass-card rounded-pill px-4 py-2 shadow-lg border-0 svelte-12qhfyh" style="max-width: 1280px; backdrop-filter: blur(16px);"><div class="d-flex align-items-center justify-content-between svelte-12qhfyh"><a href="./" class="d-flex align-items-center gap-3 text-decoration-none svelte-12qhfyh"><div class="logo-icon glass-card d-flex align-items-center justify-content-center svelte-12qhfyh" style="width: 48px; height: 48px; border-radius: 14px;"><i class="bi bi-safe2-fill fs-4 svelte-12qhfyh" style="color: var(--color-accent);"></i></div> <span class="fw-bold fs-5 d-none d-md-inline svelte-12qhfyh" style="color: var(--color-text-main); letter-spacing: -0.5px;">HD Explainer</span></a> <ul class="nav d-none d-lg-flex align-items-center gap-2 m-0 svelte-12qhfyh"><li class="svelte-12qhfyh"><a class="nav-link-custom svelte-12qhfyh" href="./">Home</a></li> <li class="svelte-12qhfyh"><a class="nav-link-custom svelte-12qhfyh" href="./#about">About</a></li> <li class="svelte-12qhfyh"><a class="nav-link-custom svelte-12qhfyh" href="./#how-to">How To Use</a></li> <li class="svelte-12qhfyh"><a class="nav-link-custom svelte-12qhfyh" href="./#faq">FAQ</a></li> <li class="svelte-12qhfyh"><a class="nav-link-blog btn btn-sm rounded-pill px-4 fw-bold svelte-12qhfyh" href="./blog" style="background: rgba(var(--color-accent-rgb), 0.12); color: var(--color-accent); border: 1px solid rgba(var(--color-accent-rgb), 0.3);"><i class="bi bi-journal-text me-2 svelte-12qhfyh"></i>Blog</a></li></ul> <div class="d-flex align-items-center gap-3 svelte-12qhfyh"><div class="position-relative svelte-12qhfyh"><button class="btn btn-coffee d-flex align-items-center gap-2 px-3 py-2 rounded-pill shadow-sm svelte-12qhfyh" aria-label="Support project"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="coffee-steam svelte-12qhfyh"><path d="M2,21V19H20V21H2M20,8V5H4V8H20M20,10H4V13C4,14.38 4.5,15.63 5.31,16.58L11.64,19H12.36L18.69,16.58C19.5,15.63 20,14.38 20,13V10M16,2H8V4H16V2Z" class="svelte-12qhfyh"></path></svg> <span class="d-none d-sm-inline fw-bold svelte-12qhfyh">Buy me a coffee</span></button> <!--[!--><!--]--></div> <button class="btn btn-theme-toggle rounded-circle d-flex align-items-center justify-content-center shadow-sm svelte-12qhfyh" aria-label="Toggle theme" style="width: 44px; height: 44px;"><i class="bi bi-moon-stars-fill fs-5 svelte-12qhfyh"></i></button> <button class="btn d-lg-none p-2 border-0 svelte-12qhfyh" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNav" aria-expanded="false" aria-label="Toggle navigation"><i class="bi bi-grid-3x3-gap-fill fs-4 svelte-12qhfyh" style="color: var(--color-accent);"></i></button></div></div> <div class="collapse d-lg-none mt-3 svelte-12qhfyh" id="mobileNav"><ul class="nav flex-column gap-2 text-center svelte-12qhfyh"><li class="svelte-12qhfyh"><a class="nav-link-custom py-2 d-block svelte-12qhfyh" href="./">Home</a></li> <li class="svelte-12qhfyh"><a class="nav-link-custom py-2 d-block svelte-12qhfyh" href="./#about">About</a></li> <li class="svelte-12qhfyh"><a class="nav-link-custom py-2 d-block svelte-12qhfyh" href="./#how-to">How To Use</a></li> <li class="svelte-12qhfyh"><a class="nav-link-custom py-2 d-block svelte-12qhfyh" href="./#faq">FAQ</a></li> <li class="svelte-12qhfyh"><a class="nav-link-blog d-block py-3 rounded-pill fw-bold mt-2 svelte-12qhfyh" href="./blog"><i class="bi bi-journal-text me-2 svelte-12qhfyh"></i> Blog</a></li></ul></div></nav></header> <main class="main-content pt-5 svelte-12qhfyh"><!--[--><!----><div class="container fade-in blog-index svelte-u4k2t"><header class="blog-header svelte-u4k2t"><h1 class="svelte-u4k2t"><i class="bi bi-journal-richtext"></i> Blog: Derivation Path Insights</h1> <p class="subtitle svelte-u4k2t">Clear explanations of how hierarchical deterministic wallets generate addresses,
+      what every segment in a derivation path means, and how to interpret common patterns. <br/><br/> All content is focused on understanding the standards — BIP-32, BIP-44, SLIP-44 and related conventions.</p></header> <div class="posts-grid svelte-u4k2t"><!--[--><a href="./blog/posts/post1" class="card post-card svelte-u4k2t"><div class="card-body svelte-u4k2t"><h2 class="post-title svelte-u4k2t">What Are Hierarchical Deterministic Wallets?</h2> <p class="post-description svelte-u4k2t">An introduction to HD wallets, master seeds, and why derivation paths are essential for generating unlimited addresses from a single backup phrase.</p> <span class="read-more svelte-u4k2t">Read Article →</span></div></a><a href="./blog/posts/post2" class="card post-card svelte-u4k2t"><div class="card-body svelte-u4k2t"><h2 class="post-title svelte-u4k2t">Understanding the m/ Purpose / Coin Type Structure</h2> <p class="post-description svelte-u4k2t">Learn why the first three levels (purpose, coin type, account) are almost always hardened and what each segment actually represents in BIP-44.</p> <span class="read-more svelte-u4k2t">Read Article →</span></div></a><a href="./blog/posts/post3" class="card post-card svelte-u4k2t"><div class="card-body svelte-u4k2t"><h2 class="post-title svelte-u4k2t">Change vs Receive Addresses – The Role of Level 4</h2> <p class="post-description svelte-u4k2t">Explains the difference between external (receive) and internal (change) addresses and why level 4 is never hardened in standard paths.</p> <span class="read-more svelte-u4k2t">Read Article →</span></div></a><a href="./blog/posts/post4" class="card post-card svelte-u4k2t"><div class="card-body svelte-u4k2t"><h2 class="post-title svelte-u4k2t">How Address Indexes Work in Practice</h2> <p class="post-description svelte-u4k2t">A look at level 5 — how wallets increment this number to generate new receive addresses while keeping change addresses organized separately.</p> <span class="read-more svelte-u4k2t">Read Article →</span></div></a><a href="./blog/posts/post5" class="card post-card svelte-u4k2t"><div class="card-body svelte-u4k2t"><h2 class="post-title svelte-u4k2t">Common Derivation Paths Compared – Legacy, SegWit, Native</h2> <p class="post-description svelte-u4k2t">Side-by-side comparison of m/44′, m/49′, m/84′ and m/86′ paths and what wallet types they correspond to (P2PKH, P2SH, bech32, taproot).</p> <span class="read-more svelte-u4k2t">Read Article →</span></div></a><a href="./blog/posts/post6" class="card post-card svelte-u4k2t"><div class="card-body svelte-u4k2t"><h2 class="post-title svelte-u4k2t">Why Validation Rejects Non-Standard Hardening Patterns</h2> <p class="post-description svelte-u4k2t">Detailed explanation of why purpose, coin type and account should be hardened, and change &amp; address index should not — with real security implications.</p> <span class="read-more svelte-u4k2t">Read Article →</span></div></a><a href="./blog/posts/post7" class="card post-card svelte-u4k2t"><div class="card-body svelte-u4k2t"><h2 class="post-title svelte-u4k2t">Visualizing Paths – From Master to Final Address</h2> <p class="post-description svelte-u4k2t">How the interactive tree diagram helps you see the hierarchical structure, hardened vs non-hardened levels, and coin-type recognition at a glance.</p> <span class="read-more svelte-u4k2t">Read Article →</span></div></a><!--]--></div></div><!----><!--]--></main> <footer class="glass-card border-0 border-top mt-auto py-5 svelte-12qhfyh"><div class="container text-center text-md-start small text-muted svelte-12qhfyh"><div class="row align-items-center svelte-12qhfyh"><div class="col-md-6 mb-3 mb-md-0 svelte-12qhfyh" style="color: var(--color-text-muted); line-height: 1.6;"><span class="fw-bold brand-text svelte-12qhfyh">HD Wallet Explainer</span><br class="svelte-12qhfyh"/> © 2026 • Secure, Private &amp; Educational</div> <div class="col-md-6 text-center text-md-end svelte-12qhfyh"><div class="d-flex justify-content-center justify-content-md-end gap-4 svelte-12qhfyh"><a href="./privacy" class="footer-link svelte-12qhfyh">Privacy Policy</a>| <a href="./terms" class="footer-link svelte-12qhfyh">Terms of Service</a></div></div></div></div></footer><!----><!--]--> <!--[!--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1d070ka = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						assets: "/hd-wallet-explainer"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("./_app/immutable/entry/start.DXQrc4Nz.js"),
+						import("./_app/immutable/entry/app.CBIL5b24.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+		
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+	</body>
+</html>

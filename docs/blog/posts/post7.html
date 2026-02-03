@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+    <link rel="icon" href="../../AxelLab-Logo.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>HD Wallet Explainer</title>
+		
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+		
+		
+		<link href="../../_app/immutable/assets/0.CCDk0hy7.css" rel="stylesheet">
+		<link href="../../_app/immutable/assets/10.B_8SU6gV.css" rel="stylesheet">
+		<link rel="modulepreload" href="../../_app/immutable/entry/start.DXQrc4Nz.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/DhA66L0j.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/mv1XvoPU.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/CnfrB9VC.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/DPOSLjeY.js">
+		<link rel="modulepreload" href="../../_app/immutable/entry/app.CBIL5b24.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/CLdzA3Sc.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/BZgEHS3V.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/B-HSAjfn.js">
+		<link rel="modulepreload" href="../../_app/immutable/nodes/0.pu8sn3-X.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/C0hCjZjC.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/ECIsHTRa.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/C3p8-3oD.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/DISte8lS.js">
+		<link rel="modulepreload" href="../../_app/immutable/nodes/10.SLxIyBzJ.js">
+		<link rel="modulepreload" href="../../_app/immutable/chunks/D5B8U0nb.js"><!--jo8es1--><meta name="description" content="See how the interactive tree diagram illustrates the full derivation path hierarchy, hardened levels, coin recognition, and level descriptions in one clear view."/> <meta property="og:title" content="Visualizing Paths – From Master to Final Address | HD Wallet Path Explainer"/> <meta property="og:description" content="See how the interactive tree diagram illustrates the full derivation path hierarchy, hardened levels, coin recognition, and level descriptions in one clear view."/> <meta property="og:url" content="../../blog/posts/post7"/> <meta property="og:type" content="article"/> <meta name="twitter:card" content="summary_large_image"/><!----><title>Visualizing Paths – From Master to Final Address | HD Wallet Path Explainer</title>
+	</head>
+	<body data-bs-theme="light">
+		<div style="display: contents"><!--[--><!--[--><!----><header class="fixed-top py-3 svelte-12qhfyh" style="z-index: 1050;"><nav class="container mx-auto glass-card rounded-pill px-4 py-2 shadow-lg border-0 svelte-12qhfyh" style="max-width: 1280px; backdrop-filter: blur(16px);"><div class="d-flex align-items-center justify-content-between svelte-12qhfyh"><a href="../../" class="d-flex align-items-center gap-3 text-decoration-none svelte-12qhfyh"><div class="logo-icon glass-card d-flex align-items-center justify-content-center svelte-12qhfyh" style="width: 48px; height: 48px; border-radius: 14px;"><i class="bi bi-safe2-fill fs-4 svelte-12qhfyh" style="color: var(--color-accent);"></i></div> <span class="fw-bold fs-5 d-none d-md-inline svelte-12qhfyh" style="color: var(--color-text-main); letter-spacing: -0.5px;">HD Explainer</span></a> <ul class="nav d-none d-lg-flex align-items-center gap-2 m-0 svelte-12qhfyh"><li class="svelte-12qhfyh"><a class="nav-link-custom svelte-12qhfyh" href="../../">Home</a></li> <li class="svelte-12qhfyh"><a class="nav-link-custom svelte-12qhfyh" href="../../#about">About</a></li> <li class="svelte-12qhfyh"><a class="nav-link-custom svelte-12qhfyh" href="../../#how-to">How To Use</a></li> <li class="svelte-12qhfyh"><a class="nav-link-custom svelte-12qhfyh" href="../../#faq">FAQ</a></li> <li class="svelte-12qhfyh"><a class="nav-link-blog btn btn-sm rounded-pill px-4 fw-bold svelte-12qhfyh" href="../../blog" style="background: rgba(var(--color-accent-rgb), 0.12); color: var(--color-accent); border: 1px solid rgba(var(--color-accent-rgb), 0.3);"><i class="bi bi-journal-text me-2 svelte-12qhfyh"></i>Blog</a></li></ul> <div class="d-flex align-items-center gap-3 svelte-12qhfyh"><div class="position-relative svelte-12qhfyh"><button class="btn btn-coffee d-flex align-items-center gap-2 px-3 py-2 rounded-pill shadow-sm svelte-12qhfyh" aria-label="Support project"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="coffee-steam svelte-12qhfyh"><path d="M2,21V19H20V21H2M20,8V5H4V8H20M20,10H4V13C4,14.38 4.5,15.63 5.31,16.58L11.64,19H12.36L18.69,16.58C19.5,15.63 20,14.38 20,13V10M16,2H8V4H16V2Z" class="svelte-12qhfyh"></path></svg> <span class="d-none d-sm-inline fw-bold svelte-12qhfyh">Buy me a coffee</span></button> <!--[!--><!--]--></div> <button class="btn btn-theme-toggle rounded-circle d-flex align-items-center justify-content-center shadow-sm svelte-12qhfyh" aria-label="Toggle theme" style="width: 44px; height: 44px;"><i class="bi bi-moon-stars-fill fs-5 svelte-12qhfyh"></i></button> <button class="btn d-lg-none p-2 border-0 svelte-12qhfyh" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNav" aria-expanded="false" aria-label="Toggle navigation"><i class="bi bi-grid-3x3-gap-fill fs-4 svelte-12qhfyh" style="color: var(--color-accent);"></i></button></div></div> <div class="collapse d-lg-none mt-3 svelte-12qhfyh" id="mobileNav"><ul class="nav flex-column gap-2 text-center svelte-12qhfyh"><li class="svelte-12qhfyh"><a class="nav-link-custom py-2 d-block svelte-12qhfyh" href="../../">Home</a></li> <li class="svelte-12qhfyh"><a class="nav-link-custom py-2 d-block svelte-12qhfyh" href="../../#about">About</a></li> <li class="svelte-12qhfyh"><a class="nav-link-custom py-2 d-block svelte-12qhfyh" href="../../#how-to">How To Use</a></li> <li class="svelte-12qhfyh"><a class="nav-link-custom py-2 d-block svelte-12qhfyh" href="../../#faq">FAQ</a></li> <li class="svelte-12qhfyh"><a class="nav-link-blog d-block py-3 rounded-pill fw-bold mt-2 svelte-12qhfyh" href="../../blog"><i class="bi bi-journal-text me-2 svelte-12qhfyh"></i> Blog</a></li></ul></div></nav></header> <main class="main-content pt-5 svelte-12qhfyh"><!--[--><!----><div class="container fade-in post-layout svelte-jo8es1" style="padding-top: 50px;"><div class="breadcrumbs svelte-jo8es1"><a href="../../blog" class="svelte-jo8es1">Blog</a> <span class="svelte-jo8es1">/</span> <p class="svelte-jo8es1">Visualizing Paths – From Master to Final Address</p></div> <article class="prose svelte-jo8es1"><h1 class="svelte-jo8es1">Visualizing Paths – From Master to Final Address</h1> <p class="post-meta svelte-jo8es1">Published: February 22, 2026</p> <p class="svelte-jo8es1">The interactive visualizer is the heart of this utility. It takes any valid derivation path and renders it as a vertical tree starting from the master node at the top and ending at the final address index at the bottom. Each node shows the level name, the numeric value, whether it is hardened, and a tooltip description explaining its purpose. This makes abstract path strings much easier to understand at a glance.</p> <p class="svelte-jo8es1">The diagram uses subtle visual cues to highlight important details. Hardened levels appear with a different background and border color. Recognized coin types display additional context in their description, such as Bitcoin for zero or Ethereum for sixty. Connection lines curve gently between nodes and end with arrows, showing the clear direction of derivation from parent to child.</p> <h2 class="svelte-jo8es1">How the Tree Helps Learning</h2> <p class="svelte-jo8es1">Seeing the path laid out visually reinforces the hierarchical nature of HD wallets. Users can immediately notice that the first three levels after master are hardened while the last two are not. Experimenting with different paths quickly shows how changing one segment affects only the branches below it, while keeping higher levels intact. Invalid inputs trigger friendly error messages that explain the exact rule violation and suggest corrections.</p> <h3 class="svelte-jo8es1">Practical Uses of the Visualizer</h3> <ul class="svelte-jo8es1"><li class="svelte-jo8es1">Verify exported paths from your wallet match expected standards</li> <li class="svelte-jo8es1">Compare legacy, SegWit, and Taproot paths side by side</li> <li class="svelte-jo8es1">Understand why certain wallets use different purpose values</li> <li class="svelte-jo8es1">Learn hardening patterns by testing incorrect inputs</li> <li class="svelte-jo8es1">Explore extended paths beyond the standard six levels</li></ul> <p class="svelte-jo8es1">The tool keeps everything client-side with no data sent anywhere. It is purely educational, helping users build confidence when reading wallet documentation, recovering funds, or choosing compatible software.</p> <h2 class="svelte-jo8es1">FAQ</h2> <details class="svelte-jo8es1"><summary class="svelte-jo8es1">Can I visualize very deep paths?</summary> <p class="svelte-jo8es1">Yes. The diagram automatically adjusts height for longer paths, making even extended structures easy to read.</p></details> <details class="svelte-jo8es1"><summary class="svelte-jo8es1">Does it recognize all coin types?</summary> <p class="svelte-jo8es1">It includes the most common SLIP-44 values and shows them in descriptions. Unknown values are accepted as custom levels.</p></details> <details class="svelte-jo8es1"><summary class="svelte-jo8es1">What if my path is not BIP-44?</summary> <p class="svelte-jo8es1">Valid structured paths are still visualized. Non-standard hardening or format triggers helpful rejection messages.</p></details> <p class="italic-note svelte-jo8es1">Thank you for exploring derivation paths with us. Bookmark the visualizer and return whenever you need to decode a new path.</p></article></div><!----><!--]--></main> <footer class="glass-card border-0 border-top mt-auto py-5 svelte-12qhfyh"><div class="container text-center text-md-start small text-muted svelte-12qhfyh"><div class="row align-items-center svelte-12qhfyh"><div class="col-md-6 mb-3 mb-md-0 svelte-12qhfyh" style="color: var(--color-text-muted); line-height: 1.6;"><span class="fw-bold brand-text svelte-12qhfyh">HD Wallet Explainer</span><br class="svelte-12qhfyh"/> © 2026 • Secure, Private &amp; Educational</div> <div class="col-md-6 text-center text-md-end svelte-12qhfyh"><div class="d-flex justify-content-center justify-content-md-end gap-4 svelte-12qhfyh"><a href="../../privacy" class="footer-link svelte-12qhfyh">Privacy Policy</a>| <a href="../../terms" class="footer-link svelte-12qhfyh">Terms of Service</a></div></div></div></div></footer><!----><!--]--> <!--[!--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1d070ka = {
+						base: new URL("../..", location).pathname.slice(0, -1),
+						assets: "/hd-wallet-explainer"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../../_app/immutable/entry/start.DXQrc4Nz.js"),
+						import("../../_app/immutable/entry/app.CBIL5b24.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 10],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+		
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+	</body>
+</html>
